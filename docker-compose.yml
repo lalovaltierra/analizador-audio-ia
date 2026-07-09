@@ -1,0 +1,48 @@
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: audio_analysis_db
+    restart: always
+    environment:
+      POSTGRES_USER: app_user
+      POSTGRES_PASSWORD: secure_password_2026
+      POSTGRES_DB: conversation_analytics
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app_user -d conversation_analytics"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: ./app
+    container_name: streamlit_audio_app
+    restart: always
+    ports:
+      - "8501:8501"
+    environment:
+      - DATABASE_URL=postgresql://app_user:secure_password_2026@db:5432/conversation_analytics
+      - HF_TOKEN=tu_token_aqui
+    volumes:
+      - ./app:/workspace
+      - audio_storage:/workspace/stored_audios
+    depends_on:
+      db:
+        condition: service_healthy
+        
+    # Descomentar las siguientes líneas si se cuenta con GPU NVIDIA
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+volumes:
+  postgres_data:
+  audio_storage:
