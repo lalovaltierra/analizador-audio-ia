@@ -27,14 +27,14 @@ Para probar este proyecto en tu computadora, solo necesitas tener instalados Git
 1. Descarga el código (Clonar el repositorio)
 Usa Git para descargar una copia exacta de este proyecto a tu computadora:
 
-git clone https://github.com/TU_USUARIO/TU_REPOSITORIO.git
+git clone https://github.com/lalovaltierra/analizador-audio-ia.git
 
 
 (Nota: Asegúrate de reemplazar la URL de arriba con la URL real de este repositorio).
 
 2. Entra a la carpeta del proyecto
 
-cd TU_REPOSITORIO
+cd analizador-audio-ia
 
 
 3. Configura tu Token de Hugging Face
@@ -85,14 +85,14 @@ To run this project on your local machine, you only need to have Git and Docker 
 1. Download the code (Clone the repository)
 Use Git to download an exact copy of this project:
 
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+git clone https://github.com/lalovaltierra/analizador-audio-ia.git
 
 
 (Note: Replace the URL above with the actual URL of this repository).
 
 2. Enter the project folder
 
-cd YOUR_REPOSITORY
+cd analizador-audio-ia
 
 
 3. Set up your Hugging Face Token
